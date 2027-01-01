@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
+import { cookies } from "next/headers";
+import { LANGUAGE_COOKIE, parseLanguageCookie } from "@/lib/language";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -16,9 +18,12 @@ export const viewport: Viewport = {
   themeColor: "#f9fbfa",
 };
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+export default async function RootLayout({ children }: { children: ReactNode }) {
+  const cookieStore = await cookies();
+  const language = parseLanguageCookie(cookieStore.get(LANGUAGE_COOKIE)?.value);
+
   return (
-    <html lang="en" className="bg-background">
+    <html lang={language} className="bg-background">
       <body>{children}</body>
     </html>
   );

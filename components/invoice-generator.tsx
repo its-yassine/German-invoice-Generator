@@ -14,8 +14,7 @@ import {
   Printer,
   Trash2,
 } from "lucide-react";
-
-type Language = "en" | "de";
+import { LANGUAGE_COOKIE, type Language } from "@/lib/language";
 type InvoiceItem = { id: number; description: string; quantity: number; unitPrice: number };
 type InvoiceData = {
   senderName: string;
@@ -504,8 +503,12 @@ function createPrintableHtml(data: InvoiceData, language: Language, copy: Copy) 
     </style></head><body><main class="invoice"><div class="top"><div><strong>${escapeHtml(data.senderName)}</strong><p>${escapeHtml(data.senderAddress).replace(/\n/g, "<br>")}</p></div><div style="text-align:right"><h1>${p.title}</h1><span>${escapeHtml(data.invoiceNumber)}</span></div></div><div class="parties"><div><span class="label">${p.billTo}</span><strong>${escapeHtml(data.clientName)}</strong><p>${escapeHtml(data.clientAddress).replace(/\n/g, "<br>")}</p></div><div><span class="label">${p.bank}</span><strong>${escapeHtml(data.bankDetails)}</strong></div></div><div class="meta"><div><span>${p.invoiceNumber}</span>${escapeHtml(data.invoiceNumber)}</div><div><span>${p.invoiceDate}</span>${toGermanDate(data.invoiceDate)}</div><div><span>${p.dueDate}</span>${toGermanDate(data.dueDate)}</div><div><span>${p.taxId}</span>${escapeHtml(data.taxId)}</div></div><table class="items"><thead><tr><th>${p.itemName}</th><th>${p.itemQuantity}</th><th>${p.itemUnitPrice}</th><th>${p.itemAmount}</th></tr></thead><tbody>${rows || `<tr><td colspan="4">${escapeHtml(p.emptyItems)}</td></tr>`}</tbody></table><div class="totals"><div><span>${p.net}</span><strong>${money(totals.net)}</strong></div><div><span>${p.vat} (${data.taxRate}%)</span><strong>${money(tax)}</strong></div><div class="grand"><span>${p.gross}</span><strong>${money(totals.net + tax)}</strong></div></div>${data.taxRate === 0 ? `<p class="note">${escapeHtml(p.taxNote)}</p>` : ""}<div class="footer"><div><span class="label">${p.bank}</span><p>${escapeHtml(data.bankDetails)}</p></div><div><strong>${p.thanks}</strong><p>${p.paymentNote}</p></div></div></main></body></html>`;
 }
 
-export function InvoiceGenerator() {
-  const [language, setLanguage] = useState<Language>("en");
+type InvoiceGeneratorProps = {
+  initialLanguage?: Language;
+};
+
+export function InvoiceGenerator({ initialLanguage = "en" }: InvoiceGeneratorProps) {
+  const [language, setLanguage] = useState<Language>(initialLanguage);
   const [data, setData] = useState(initialData);
   const copy = copyByLanguage[language];
   const totals = useMemo(() => {
@@ -518,6 +521,11 @@ export function InvoiceGenerator() {
     document.documentElement.lang = language;
     document.title = copy.pageTitle;
   }, [language, copy.pageTitle]);
+
+  const selectLanguage = (nextLanguage: Language) => {
+    setLanguage(nextLanguage);
+    document.cookie = `${LANGUAGE_COOKIE}=${nextLanguage}; path=/; max-age=31536000; samesite=lax`;
+  };
 
   const downloadInvoice = () => {
     const file = new Blob([createPrintableHtml(data, language, copy)], { type: "text/html;charset=utf-8" });
@@ -536,8 +544,8 @@ export function InvoiceGenerator() {
         <div className="topbar-right">
           <span className="autosave"><Check aria-hidden="true" /> {copy.autosave}</span>
           <div className="language-toggle" role="group" aria-label={copy.languageLabel}>
-            <button type="button" title={copy.switchToEnglish} aria-label={copy.switchToEnglish} aria-pressed={language === "en"} onClick={() => setLanguage("en")}>EN</button>
-            <button type="button" title={copy.switchToGerman} aria-label={copy.switchToGerman} aria-pressed={language === "de"} onClick={() => setLanguage("de")}>DE</button>
+            <button type="button" title={copy.switchToEnglish} aria-label={copy.switchToEnglish} aria-pressed={language === "en"} onClick={() => selectLanguage("en")}>EN</button>
+            <button type="button" title={copy.switchToGerman} aria-label={copy.switchToGerman} aria-pressed={language === "de"} onClick={() => selectLanguage("de")}>DE</button>
           </div>
           <a className="help-link" href="https://www.gesetze-im-internet.de/ustg_1980/" target="_blank" rel="noreferrer" aria-label={copy.vatGuidanceAria}><CircleHelp aria-hidden="true" /><span>{copy.vatGuidance}</span></a>
         </div>

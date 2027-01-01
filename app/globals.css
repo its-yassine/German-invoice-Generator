@@ -1,18 +1,19 @@
 @import "tailwindcss";
 
 :root {
-  color-scheme: light dark;
-  --background: #f4f5f4;
-  --foreground: #202729;
+  color-scheme: light;
+  --background: #f9fbfa;
+  --foreground: #1e2827;
   --surface: #ffffff;
-  --surface-subtle: #f7f8f7;
-  --line: #e2e6e5;
-  --line-strong: #cbd2d0;
-  --muted: #71807f;
-  --muted-strong: #596362;
-  --brand: #255f59;
-  --brand-strong: #194d48;
-  --brand-soft: #e7f0ed;
+  --surface-subtle: #f1f5f3;
+  --line: #e2e8e5;
+  --line-strong: #7f938d;
+  --muted: #5f6f6c;
+  --muted-strong: #414f4c;
+  --brand: #1f5d55;
+  --brand-strong: #154740;
+  --brand-soft: #e7f2ee;
+  --on-brand: #ffffff;
   --radius: 0.75rem;
 }
 
@@ -21,22 +22,6 @@
   --color-foreground: var(--foreground);
   --font-sans: Arial, Helvetica, sans-serif;
   --font-mono: "SFMono-Regular", Consolas, monospace;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #141819;
-    --foreground: #eff3f1;
-    --surface: #1c2222;
-    --surface-subtle: #202727;
-    --line: #343c3b;
-    --line-strong: #4c5755;
-    --muted: #a0adaa;
-    --muted-strong: #c0c9c7;
-    --brand: #8cc3b6;
-    --brand-strong: #a8d9cc;
-    --brand-soft: #263b37;
-  }
 }
 
 * { box-sizing: border-box; }
@@ -51,10 +36,14 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .app-shell { max-width: 1440px; margin: 0 auto; padding: 0 52px 30px; }
 .topbar { height: 74px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
 .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--foreground); text-decoration: none; font-size: 19px; font-weight: 750; letter-spacing: -.7px; }
-.brand-mark { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9px; color: var(--surface); background: var(--brand); }
+.brand-mark { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9px; color: var(--on-brand); background: var(--brand); }
 .brand-mark svg { width: 18px; height: 18px; }
 .brand-dot { color: var(--brand); }
-.topbar-right { display: flex; align-items: center; gap: 26px; }
+.topbar-right { display: flex; align-items: center; gap: 20px; }
+.language-toggle { display: inline-flex; align-items: center; gap: 2px; padding: 3px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
+.language-toggle button { display: grid; place-items: center; min-width: 42px; min-height: 38px; padding: 0 8px; border: 0; border-radius: 999px; background: transparent; color: var(--muted-strong); font-size: 11px; font-weight: 750; letter-spacing: .04em; cursor: pointer; transition: color 130ms ease, background 130ms ease; }
+.language-toggle button[aria-pressed="true"] { background: var(--brand); color: var(--on-brand); }
+.language-toggle button:hover:not([aria-pressed="true"]) { background: var(--brand-soft); color: var(--brand); }
 .autosave, .help-link { display: inline-flex; align-items: center; gap: 7px; color: var(--muted); font-size: 12px; }
 .autosave svg { width: 14px; height: 14px; color: var(--brand); }
 .help-link { min-height: 44px; color: var(--muted-strong); text-decoration: none; }
@@ -144,7 +133,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .paper-footer .paper-label { margin-bottom: 4px; font-size: 8px; }
 .paper-footer strong { font-size: 9px; }
 .paper-footer p { margin: 2px 0; color: #596362; font-size: 8px; overflow-wrap: anywhere; }
-.download-button { display: flex; align-items: center; justify-content: center; gap: 9px; width: 100%; min-height: 48px; margin-top: 13px; border: 0; border-radius: 8px; background: var(--brand); color: #fff; font-size: 13px; font-weight: 650; cursor: pointer; transition: background 140ms ease, transform 140ms ease; }
+.download-button { display: flex; align-items: center; justify-content: center; gap: 9px; width: 100%; min-height: 48px; margin-top: 13px; border: 0; border-radius: 8px; background: var(--brand); color: var(--on-brand); font-size: 13px; font-weight: 650; cursor: pointer; transition: background 140ms ease, transform 140ms ease; }
 .download-button:hover { background: var(--brand-strong); }
 .download-button:active { transform: scale(.99); }
 .download-button svg { width: 17px; height: 17px; }
@@ -167,7 +156,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 @media (max-width: 720px) {
   .app-shell { padding: 0 20px 100px; }
   .topbar { height: 64px; }
-  .topbar-right { gap: 16px; }
+  .topbar-right { gap: 10px; }
   .autosave { font-size: 0; gap: 0; }
   .autosave svg { width: 17px; height: 17px; }
   .help-link span { display: none; }
@@ -199,7 +188,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   .paper-meta { grid-template-columns: 1fr 1fr; gap: 10px; }
   .paper-footer { margin-top: 18px; }
   .app-footer { flex-wrap: wrap; justify-content: flex-start; gap: 10px 18px; padding-bottom: 10px; }
-  .mobile-download { position: fixed; z-index: 5; right: 14px; bottom: max(14px, env(safe-area-inset-bottom)); left: 14px; display: flex; align-items: center; justify-content: center; gap: 9px; min-height: 52px; border: 0; border-radius: 10px; background: var(--brand); color: #fff; font-weight: 650; box-shadow: 0 8px 24px rgb(0 0 0 / 18%); cursor: pointer; }
+  .mobile-download { position: fixed; z-index: 5; right: 14px; bottom: max(14px, env(safe-area-inset-bottom)); left: 14px; display: flex; align-items: center; justify-content: center; gap: 9px; min-height: 52px; border: 0; border-radius: 10px; background: var(--brand); color: var(--on-brand); font-weight: 650; box-shadow: 0 8px 24px rgb(0 0 0 / 18%); cursor: pointer; }
   .mobile-download svg { width: 18px; height: 18px; }
   .download-button { display: none; }
   .print-hint { justify-content: flex-start; }

@@ -31,9 +31,6 @@ npm run typecheck
 npm run build
 ```
 
-## Deploy
-
-Import this repository into Vercel. It is a standard Next.js App Router app with no environment variables, database, or server-side services. Vercel detects the project automatically; the build command is `npm run build` and the default port is not required in production.
 
 ## Project structure
 
@@ -43,9 +40,3 @@ Import this repository into Vercel. It is a standard Next.js App Router app with
 - `components/invoice-generator.tsx` — invoice form, VAT totals, live preview, translations, and HTML export.
 - `lib/language.ts` — shared language type, cookie name, and cookie parsing helper.
 
-## Notes
-
-- The language choice is stored in the `invoice-language` cookie for one year and applied server-side on reload, so German stays active across visits. Invoice data is not persisted.
-- Native date input display depends on the browser locale; generated invoices and PDFs always use German date notation.
-- Invoice preview and downloaded document labels follow the selected language. German legal wording such as `Kleinunternehmer (§ 19 UStG)` is retained where relevant.
-- Downloaded HTML table columns match the on-page preview: description, quantity, unit price, and amount.

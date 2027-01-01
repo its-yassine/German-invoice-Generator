@@ -1,55 +1,51 @@
-# German Invoice (Rechnung) Generator
-<img width="1671" height="972" alt="image" src="https://github.com/user-attachments/assets/f14de0f9-57d0-471c-891b-9d1a2273ab24" />
+# German Invoice Generator
 
-
-A web application built with **Python** and **Streamlit** that automates German VAT (*Mehrwertsteuer*) calculations, formats Euro currency according to German standards (`1.250,00 €`), and generates clean, printable HTML/PDF-ready invoices (*Rechnungen*).
+A Vercel-ready Next.js 16 App Router recreation of the original Streamlit invoice generator. It creates and edits German invoices in a clean light interface, with live net, VAT, and gross totals, a print-ready preview, and a self-contained HTML download that can be printed to PDF.
 
 ## Features
 
-- **German VAT Support:** Automatically calculates **19%** standard VAT (*Regelsteuersatz*), **7%** reduced VAT (*Ermäßigter Steuersatz*), or **0%** under *Kleinunternehmerregelung (§ 19 UStG)* with the required legal notice.
-- **Dynamic Line-Item Management:** Add or remove billable services in real time using `st.session_state`.
-- **German Currency & Date Formatting:** Formats monetary values (`1.234,50 €`) and dates (`DD.MM.YYYY`) to match German business conventions.
-- **Live Preview & Printable Export:** Renders an instant live preview and exports a standalone, print-styled `.html` invoice (ready to save as PDF via browser print) with HTML escaping (`html.escape`) for safe input handling.
+- Fixed light theme with a white family background and high-contrast form controls.
+- Language toggle in the header to switch the whole experience between English (`EN`) and German (`DE`). It localizes the editor labels, section headings, summary, buttons, invoice preview, and downloaded HTML document, and remembers the selected language across reloads and visits.
+- Editable sender, client, invoice metadata, tax ID, payment terms, bank details, and line items.
+- Live 19% standard, 7% reduced, and 0% Kleinunternehmer VAT options. Selecting 0% adds the § 19 UStG notice to the preview and download.
+- Euro formatting in German notation. The invoice preview and downloaded HTML display dates as `DD.MM.YYYY` in both languages, while the native date inputs follow the browser locale.
+- Print button and responsive mobile download bar. The downloaded HTML file is self-contained, escapes user-entered text, and opens in any browser for printing or saving as PDF.
+- Invoice data stays in browser memory for the current page session and is never uploaded. The selected language is the only stored preference.
 
-## Tech Stack
+## Run locally
 
-- **Language:** Python 3 (Standard Library: `html`, `datetime`)
-- **Frontend / UI:** Streamlit
+Requires Node.js and npm.
 
-## Project Structure
-
-```text
-german_invoice_generator/
-├── app.py              # Streamlit UI, session state management, and live preview
-├── invoice_logic.py    # Pure Python currency formatting, VAT math, and HTML template builder
-├── requirements.txt    # Python dependencies
-├── .gitignore          # Excludes virtual environment and cache files
-└── README.md           # Project documentation (EN / DE)
+```bash
+npm install
+npm run dev
 ```
 
-## Run Locally
+Then open the local URL printed by Next.js (by default [http://localhost:3000](http://localhost:3000)). The devcontainer runs `npm install` and starts the development server on port 3000 automatically.
 
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/its-yassine/german_invoice_generator.git
-   cd german_invoice_generator
-   ```
+## Quality checks
 
-2. **Create a virtual environment and install dependencies:**
-   ```bash
-   python -m venv .venv
-   # Windows: .venv\Scripts\activate
-   # macOS/Linux: source .venv/bin/activate
-   pip install -r requirements.txt
-   ```
+```bash
+npm run lint
+npm run typecheck
+npm run build
+```
 
-3. **Start the app:**
-   ```bash
-   streamlit run app.py
-   ```
+## Deploy
 
----
+Import this repository into Vercel. It is a standard Next.js App Router app with no environment variables, database, or server-side services. Vercel detects the project automatically; the build command is `npm run build` and the default port is not required in production.
 
-## Projektübersicht (Deutsch)
+## Project structure
 
-Ein Rechnungsgenerator auf Basis von **Python** und **Streamlit**, der deutsche Mehrwertsteuersätze (**19 %**, **7 %** sowie **0 % gemäß § 19 UStG**) berechnet, Beträge im deutschen Währungsformat (`1.250,00 €`) darstellt und eine druckfertige HTML-Rechnung inklusive Live-Vorschau erzeugt.
+- `app/layout.tsx` — metadata, viewport theme color, and root layout with the saved document language.
+- `app/globals.css` — design tokens, light theme, responsive layout, print styles, and language toggle styling.
+- `app/page.tsx` — reads the saved language cookie and renders the invoice generator.
+- `components/invoice-generator.tsx` — invoice form, VAT totals, live preview, translations, and HTML export.
+- `lib/language.ts` — shared language type, cookie name, and cookie parsing helper.
+
+## Notes
+
+- The language choice is stored in the `invoice-language` cookie for one year and applied server-side on reload, so German stays active across visits. Invoice data is not persisted.
+- Native date input display depends on the browser locale; generated invoices and PDFs always use German date notation.
+- Invoice preview and downloaded document labels follow the selected language. German legal wording such as `Kleinunternehmer (§ 19 UStG)` is retained where relevant.
+- Downloaded HTML table columns match the on-page preview: description, quantity, unit price, and amount.

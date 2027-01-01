@@ -1,6 +1,10 @@
 # German Invoice Generator
 
-A Vercel-ready Next.js 16 App Router recreation of the original Streamlit invoice generator. It creates and edits German invoices in a clean light interface, with live net, VAT, and gross totals, a print-ready preview, and a self-contained HTML download that can be printed to PDF.
+A Next.js 16 App Router German invoice (Rechnung) generator, deployed on Vercel. It creates and edits German invoices in a clean light interface, with live net, VAT, and gross totals, a print-ready preview, and a self-contained HTML download that can be printed to PDF.
+
+**Live:** https://german-invoice-generator.vercel.app
+
+![German Invoice Generator](docs/screenshot.png)
 
 ## Features
 
@@ -11,6 +15,13 @@ A Vercel-ready Next.js 16 App Router recreation of the original Streamlit invoic
 - Euro formatting in German notation. The invoice preview and downloaded HTML display dates as `DD.MM.YYYY` in both languages, while the native date inputs follow the browser locale.
 - Print button and responsive mobile download bar. The downloaded HTML file is self-contained, escapes user-entered text, and opens in any browser for printing or saving as PDF.
 - Invoice data stays in browser memory for the current page session and is never uploaded. The selected language is the only stored preference.
+
+## Tech stack
+
+- Next.js 16 App Router
+- React 19 and TypeScript
+- Tailwind CSS 4
+- Vercel deployment; no database or environment variables required
 
 ## Run locally
 
@@ -31,6 +42,9 @@ npm run typecheck
 npm run build
 ```
 
+## Deploy to Vercel
+
+Import this repository into Vercel and deploy. Vercel detects Next.js automatically; no environment variables or database are required.
 
 ## Project structure
 
